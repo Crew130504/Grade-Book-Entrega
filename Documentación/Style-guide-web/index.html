@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Guía visual editorial de GradeBook" />
+    <title>GradeBook · Style notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="masthead" id="inicio">
+      <a class="wordmark" href="#inicio"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Gradebook</span></a>
+      <nav aria-label="Secciones"><a href="#color">Color</a><a href="#tipo">Tipo</a><a href="#elementos">Elementos</a><a href="#iconos">Iconos</a></nav>
+      <span class="issue">Style notes · 01</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="kicker">Una colección visual</p>
+        <h1 id="title">Diseñado para<br /><em>aprender con claridad.</em></h1>
+        <div class="intro-bottom"><span>GradeBook</span><span>2026</span><span>UI reference</span></div>
+      </section>
+
+      <section class="chapter chapter-color" id="color" aria-labelledby="color-title">
+        <header class="chapter-header"><span>01</span><h2 id="color-title">La paleta</h2><i class="fa-solid fa-palette" aria-hidden="true"></i></header>
+        <div class="color-story">
+          <article class="color-block midnight"><span>Base</span><strong>#12213F</strong></article>
+          <article class="color-block sky"><span>Enfoque</span><strong>#70B3C7</strong></article>
+          <article class="color-block lavender"><span>Ritmo</span><strong>#6980B0</strong></article>
+          <article class="color-block rose"><span>Énfasis</span><strong>#A77192</strong></article>
+        </div>
+        <div class="color-detail"><div class="color-note"><span class="swatch-dot"></span><b>Fondos</b><small>#F4F6F8 · #FFFFFF</small></div><div class="color-note success-note"><span class="swatch-dot"></span><b>Confirmación</b><small>#DCFCE7 · #166534</small></div><button class="copy-button" type="button" data-copy="#12213F"><i class="fa-regular fa-copy" aria-hidden="true"></i>Copiar token</button></div>
+      </section>
+
+      <section class="chapter type-chapter" id="tipo" aria-labelledby="type-title">
+        <header class="chapter-header"><span>02</span><h2 id="type-title">Las palabras</h2><i class="fa-solid fa-font" aria-hidden="true"></i></header>
+        <div class="type-poster"><div class="type-meta"><span>Plus Jakarta Sans</span><span>400 · 500 · 600 · 700 · 800</span></div><p class="poster-title">La nota<br />importa.</p><div class="type-strip"><span>Lectura amable</span><span>Jerarquía directa</span><span>Detalles precisos</span></div></div>
+        <div class="type-catalog"><div><span>Display</span><strong class="sample-display">Avanza</strong><em>800 / −0.08em</em></div><div><span>Encabezado</span><strong class="sample-heading">Una materia</strong><em>800 / −0.04em</em></div><div><span>Texto</span><strong class="sample-body">Las ideas claras construyen progreso.</strong><em>400 / 1.6</em></div><div><span>Etiqueta</span><strong class="sample-label">Periodo activo</strong><em>800 / uppercase</em></div></div>
+      </section>
+
+      <section class="chapter" id="elementos" aria-labelledby="elements-title">
+        <header class="chapter-header"><span>03</span><h2 id="elements-title">Elementos en escena</h2><i class="fa-solid fa-sparkles" aria-hidden="true"></i></header>
+        <div class="element-rail">
+          <article class="specimen card-specimen"><span class="specimen-no">A</span><div class="mini-card"><span class="eyebrow">Resumen</span><strong>4.8</strong><p>Promedio general</p><div class="mini-line"><span></span></div></div><label>Tarjeta</label></article>
+          <article class="specimen action-specimen"><span class="specimen-no">B</span><div class="button-showcase"><button class="button primary" type="button" data-toast="Acción primaria"><i class="fa-solid fa-plus" aria-hidden="true"></i>Crear</button><button class="button secondary" type="button" data-toast="Acción secundaria"><i class="fa-solid fa-pen" aria-hidden="true"></i>Editar</button><button class="round-button" type="button" aria-label="Eliminar" data-open-dialog><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></div><label>Acciones</label></article>
+          <article class="specimen field-specimen"><span class="specimen-no">C</span><div class="field-demo"><label for="demo-name">Estudiante</label><input id="demo-name" placeholder="Andrea Rojas" /><span class="focus-caption">Focus</span></div><label>Campo</label></article>
+          <article class="specimen state-specimen"><span class="specimen-no">D</span><div class="state-demo"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><div><b>Guardado</b><span>Listo para continuar</span></div></div><label>Estado</label></article>
+        </div>
+      </section>
+
+      <section class="chapter icon-chapter" id="iconos" aria-labelledby="icons-title">
+        <header class="chapter-header"><span>04</span><h2 id="icons-title">El vocabulario</h2><i class="fa-regular fa-face-smile" aria-hidden="true"></i></header>
+        <div class="icon-wall">
+          <button type="button" aria-label="Estudiantes" data-toast="Estudiantes"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Estudiantes</span></button>
+          <button type="button" aria-label="Materias" data-toast="Materias"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Materias</span></button>
+          <button type="button" aria-label="Calificaciones" data-toast="Calificaciones"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Notas</span></button>
+          <button type="button" aria-label="Filtrar" data-toast="Filtrar"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Filtrar</span></button>
+          <button type="button" aria-label="Añadir" data-toast="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Añadir</span></button>
+          <button type="button" aria-label="Editar" data-toast="Editar"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Editar</span></button>
+          <button type="button" aria-label="Éxito" data-toast="Éxito"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Éxito</span></button>
+          <button type="button" aria-label="Alerta" data-open-dialog><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Alerta</span></button>
+        </div>
+      </section>
+
+      <section class="closing"><span>GradeBook</span><strong>Visual language,<br />made visible.</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></section>
+    </main>
+
+    <dialog id="confirm-dialog" aria-labelledby="dialog-title"><span class="dialog-mark"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span><h2 id="dialog-title">Eliminar</h2><p>Este es el estado crítico.</p><div><button class="button quiet" type="button" data-close-dialog>Cancelar</button><button class="button danger" type="button" data-confirm-delete>Eliminar</button></div></dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
