@@ -14,7 +14,7 @@ export default function App() {
             <span className="brand__text">Gradebook</span>
           </NavLink>
 
-          <nav className="sidebar__nav">
+          <nav className="sidebar__nav" aria-label="Navegación principal">
 
             <NavLink to="/students">Estudiantes</NavLink>
 

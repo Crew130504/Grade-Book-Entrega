@@ -12,8 +12,8 @@ export type UpdateSubjectRequest = CreateSubjectRequest;
 const SUBJECTS_ENDPOINT = "/subjects";
 
 export const subjectService = {
-  getAll: async (): Promise<Subject[]> => {
-    const response = await apiClient.get<Subject[]>(SUBJECTS_ENDPOINT);
+  getAll: async (signal?: AbortSignal): Promise<Subject[]> => {
+    const response = await apiClient.get<Subject[]>(SUBJECTS_ENDPOINT, { signal });
     return response.data;
   },
 

@@ -15,9 +15,13 @@ export const gradeService = {
     return response.data;
   },
 
-  getByStudent: async (studentId: number): Promise<Grade[]> => {
+  getByStudent: async (
+    studentId: number,
+    signal?: AbortSignal
+  ): Promise<Grade[]> => {
     const response = await apiClient.get<Grade[]>(
-      `${GRADES_ENDPOINT}/student/${studentId}`
+      `${GRADES_ENDPOINT}/student/${studentId}`,
+      { signal }
     );
     return response.data;
   },

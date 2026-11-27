@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCircleCheck,
@@ -31,30 +31,32 @@ export default function StudentsPage() {
   const [editingStudentId, setEditingStudentId] = useState<number | null>(null);
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const loadStudents = async () => {
-    try {
-      setLoading(true);
-      setErrorMessage("");
-
-      const data = await studentService.getAll();
-      setStudents(data);
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(
-        "Error al cargar los estudiantes. Verifica si el backend está en ejecución.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const loadStudents = useCallback((signal?: AbortSignal) => {
+    return studentService.getAll(signal)
+      .then((data) => {
+        if (!signal?.aborted) setStudents(data);
+      })
+      .catch((error) => {
+        if (signal?.aborted) return;
+        console.error(error);
+        setErrorMessage(
+          "Error al cargar los estudiantes. Verifica si el backend está en ejecución.",
+        );
+      })
+      .finally(() => {
+        if (!signal?.aborted) setLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
-    loadStudents();
-  }, []);
+    const controller = new AbortController();
+    void loadStudents(controller.signal);
+    return () => controller.abort();
+  }, [loadStudents]);
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -166,11 +168,15 @@ export default function StudentsPage() {
         </div>
       </header>
 
-      {errorMessage && <div className="alert alert--error">{errorMessage}</div>}
+      {errorMessage && (
+        <div className="alert alert--error" role="alert">
+          {errorMessage}
+        </div>
+      )}
 
       {successMessage && (
-        <div className="students-feedback students-feedback--success">
-          <FontAwesomeIcon icon={faCircleCheck} />
+        <div className="students-feedback students-feedback--success" role="status">
+          <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -278,12 +284,12 @@ export default function StudentsPage() {
           <table className="students-table">
             <thead>
               <tr>
-                <th>Id</th>
-                <th>Nombre</th>
-                <th>Apellido</th>
-                <th>Correo electrónico</th>
-                <th>Fecha de nacimiento</th>
-                <th>Acciones</th>
+                <th scope="col">Id</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Apellido</th>
+                <th scope="col">Correo electrónico</th>
+                <th scope="col">Fecha de nacimiento</th>
+                <th scope="col">Acciones</th>
               </tr>
             </thead>
 

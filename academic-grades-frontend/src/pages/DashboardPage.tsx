@@ -19,45 +19,48 @@ const initialStats: DashboardStats = {
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<DashboardStats>(initialStats);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const loadDashboardData = async () => {
-    try {
-      setLoading(true);
-      setErrorMessage("");
-
-      const [students, subjects] = await Promise.all([
-        studentService.getAll(),
-        subjectService.getAll(),
-      ]);
-
-      const gradesByStudent = await Promise.all(
-        students.map((student) => gradeService.getByStudent(student.id)),
-      );
-
-      const totalGrades = gradesByStudent.reduce(
-        (total, studentGrades) => total + studentGrades.length,
-        0,
-      );
-
-      setStats({
-        totalStudents: students.length,
-        totalSubjects: subjects.length,
-        totalGrades,
-      });
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(
-        "Error al cargar los datos del dashboard. Verifica si el backend está en ejecución."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    loadDashboardData();
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const loadDashboardData = async () => {
+      try {
+        const [students, subjects] = await Promise.all([
+          studentService.getAll(signal),
+          subjectService.getAll(signal),
+        ]);
+        if (signal.aborted) return;
+
+        const gradesByStudent = await Promise.all(
+          students.map((student) => gradeService.getByStudent(student.id, signal)),
+        );
+        if (signal.aborted) return;
+
+        const totalGrades = gradesByStudent.reduce(
+          (total, studentGrades) => total + studentGrades.length,
+          0,
+        );
+        setStats({
+          totalStudents: students.length,
+          totalSubjects: subjects.length,
+          totalGrades,
+        });
+      } catch (error) {
+        if (signal.aborted) return;
+        console.error(error);
+        setErrorMessage(
+          "Error al cargar los datos del dashboard. Verifica si el backend está en ejecución.",
+        );
+      } finally {
+        if (!signal.aborted) setLoading(false);
+      }
+    };
+
+    void loadDashboardData();
+    return () => controller.abort();
   }, []);
 
   return (
@@ -100,7 +103,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {errorMessage && <div className="alert alert--error">{errorMessage}</div>}
+      {errorMessage && (
+        <div className="alert alert--error" role="alert">{errorMessage}</div>
+      )}
 
       {loading && <div className="alert">Cargando datos del dashboard...</div>}
 

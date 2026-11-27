@@ -13,8 +13,8 @@ export type UpdateStudentRequest = CreateStudentRequest;
 const STUDENTS_ENDPOINT = "/students";
 
 export const studentService = {
-  getAll: async (): Promise<Student[]> => {
-    const response = await apiClient.get<Student[]>(STUDENTS_ENDPOINT);
+  getAll: async (signal?: AbortSignal): Promise<Student[]> => {
+    const response = await apiClient.get<Student[]>(STUDENTS_ENDPOINT, { signal });
     return response.data;
   },
 

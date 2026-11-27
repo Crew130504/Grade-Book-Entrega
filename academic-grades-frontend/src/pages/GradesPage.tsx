@@ -42,7 +42,7 @@ export default function GradesPage() {
   const [selectedStudentId, setSelectedStudentId] = useState("");
   const [selectedSubjectId, setSelectedSubjectId] = useState("");
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
@@ -69,25 +69,32 @@ export default function GradesPage() {
     return (total / filteredGrades.length).toFixed(2);
   }, [filteredGrades]);
 
-  const loadInitialData = async () => {
-    try {
-      setLoading(true);
-      setErrorMessage("");
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
 
-      const [studentsData, subjectsData] = await Promise.all([
-        studentService.getAll(),
-        subjectService.getAll(),
-      ]);
+    const loadInitialData = async () => {
+      try {
+        const [studentsData, subjectsData] = await Promise.all([
+          studentService.getAll(signal),
+          subjectService.getAll(signal),
+        ]);
 
-      setStudents(studentsData);
-      setSubjects(subjectsData);
-    } catch (error) {
-      console.error(error);
-      setErrorMessage("Error al cargar estudiantes y materias.");
-    } finally {
-      setLoading(false);
-    }
-  };
+        if (signal.aborted) return;
+        setStudents(studentsData);
+        setSubjects(subjectsData);
+      } catch (error) {
+        if (signal.aborted) return;
+        console.error(error);
+        setErrorMessage("Error al cargar estudiantes y materias.");
+      } finally {
+        if (!signal.aborted) setLoading(false);
+      }
+    };
+
+    void loadInitialData();
+    return () => controller.abort();
+  }, []);
 
   const loadGradesByStudent = async (studentId: string) => {
     if (!studentId) {
@@ -110,10 +117,6 @@ export default function GradesPage() {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    loadInitialData();
-  }, []);
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -223,11 +226,15 @@ export default function GradesPage() {
         </div>
       </header>
 
-      {errorMessage && <div className="alert alert--error">{errorMessage}</div>}
+      {errorMessage && (
+        <div className="alert alert--error" role="alert">
+          {errorMessage}
+        </div>
+      )}
 
       {successMessage && (
-        <div className="grades-feedback grades-feedback--success">
-          <FontAwesomeIcon icon={faCircleCheck} />
+        <div className="grades-feedback grades-feedback--success" role="status">
+          <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -362,31 +369,31 @@ export default function GradesPage() {
         </div>
 
         <div className="grades-stats-row">
-          <article>
+          <div className="grades-stat">
             <span>Resultados</span>
             <strong>{filteredGrades.length}</strong>
-          </article>
+          </div>
 
-          <article>
+          <div className="grades-stat">
             <span>Promedio visible</span>
             <strong>{averageGrade}</strong>
-          </article>
+          </div>
 
-          <article>
+          <div className="grades-stat">
             <span>Materias disponibles</span>
             <strong>{subjects.length}</strong>
-          </article>
+          </div>
         </div>
 
         <div className="grades-table-wrapper">
           <table className="grades-table">
             <thead>
               <tr>
-                <th>Id</th>
-                <th>Estudiante</th>
-                <th>Materia</th>
-                <th>Calificación</th>
-                <th>Fecha de registro</th>
+                <th scope="col">Id</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Materia</th>
+                <th scope="col">Calificación</th>
+                <th scope="col">Fecha de registro</th>
               </tr>
             </thead>
 

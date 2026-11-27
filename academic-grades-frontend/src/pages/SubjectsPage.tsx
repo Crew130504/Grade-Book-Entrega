@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBookOpen,
@@ -30,30 +30,32 @@ export default function SubjectsPage() {
   const [editingSubjectId, setEditingSubjectId] = useState<number | null>(null);
   const [subjectToDelete, setSubjectToDelete] = useState<Subject | null>(null);
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const loadSubjects = async () => {
-    try {
-      setLoading(true);
-      setErrorMessage("");
-
-      const data = await subjectService.getAll();
-      setSubjects(data);
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(
-        "Error al cargar las materias. Verifica si el backend está en ejecución.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const loadSubjects = useCallback((signal?: AbortSignal) => {
+    return subjectService.getAll(signal)
+      .then((data) => {
+        if (!signal?.aborted) setSubjects(data);
+      })
+      .catch((error) => {
+        if (signal?.aborted) return;
+        console.error(error);
+        setErrorMessage(
+          "Error al cargar las materias. Verifica si el backend está en ejecución.",
+        );
+      })
+      .finally(() => {
+        if (!signal?.aborted) setLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
-    loadSubjects();
-  }, []);
+    const controller = new AbortController();
+    void loadSubjects(controller.signal);
+    return () => controller.abort();
+  }, [loadSubjects]);
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -167,11 +169,15 @@ export default function SubjectsPage() {
         </div>
       </header>
 
-      {errorMessage && <div className="alert alert--error">{errorMessage}</div>}
+      {errorMessage && (
+        <div className="alert alert--error" role="alert">
+          {errorMessage}
+        </div>
+      )}
 
       {successMessage && (
-        <div className="subjects-feedback subjects-feedback--success">
-          <FontAwesomeIcon icon={faCircleCheck} />
+        <div className="subjects-feedback subjects-feedback--success" role="status">
+          <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -266,11 +272,11 @@ export default function SubjectsPage() {
           <table className="subjects-table">
             <thead>
               <tr>
-                <th>Id</th>
-                <th>Nombre</th>
-                <th>Código</th>
-                <th>Créditos</th>
-                <th>Acciones</th>
+                <th scope="col">Id</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Código</th>
+                <th scope="col">Créditos</th>
+                <th scope="col">Acciones</th>
               </tr>
             </thead>
 
