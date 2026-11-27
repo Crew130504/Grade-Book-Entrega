@@ -164,12 +164,17 @@
       transform 0.18s ease;
 
     &::placeholder {
-      color: rgba(18, 33, 63, 0.38);
+      color: var(--color-text-muted);
     }
 
     &:focus {
-      border-color: #70b3c7;
+      border-color: var(--color-primary);
       box-shadow: 0 0 0 4px rgba(112, 179, 199, 0.16);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
     }
   }
 }
